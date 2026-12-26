@@ -10,9 +10,22 @@
     :root { --bg:#111; --panel:#1b1b1b; --text:#f3f3f3; --accent:#e11d48; --muted:#9ca3af; }
     * { box-sizing: border-box; }
     body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--text); }
-    header { position:sticky; top:0; z-index:10; background:rgba(17,17,17,.95); border-bottom:1px solid #2a2a2a; padding:12px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    header {
+      position:sticky; top:0; z-index:10;
+      background:rgba(17,17,17,.95); border-bottom:1px solid #2a2a2a;
+      padding:12px 16px; display:flex; gap:12px; align-items:center;
+      justify-content:space-between; flex-wrap:wrap;
+    }
+    .header-left { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
     h1 { margin:0; font-size:18px; letter-spacing:.5px; }
     .badge { background:var(--accent); color:#fff; font-size:12px; padding:2px 8px; border-radius:4px; }
+    .visit-card {
+      background:var(--panel); border:1px solid #333; border-radius:8px;
+      padding:6px 10px; font-size:12px; line-height:1.35; min-width:170px;
+    }
+    .visit-card table { width:100%; border-collapse:collapse; }
+    .visit-card td { padding:1px 4px; }
+    .visit-card td:last-child { text-align:right; color:var(--accent); font-weight:700; }
     .wrap { max-width:920px; margin:0 auto; padding:20px 16px; }
     .controls { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
     input, select, button { background:var(--panel); color:var(--text); border:1px solid #333; border-radius:8px; padding:8px 12px; font-size:14px; }
@@ -26,11 +39,28 @@
     .reader-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--panel); padding:10px 12px; border-radius:10px; margin-bottom:14px; }
     .pages img { display:block; width:100%; max-width:820px; margin:0 auto 6px; background:#181818; }
     .muted { color:var(--muted); font-size:13px; }
+  </style>
+</head>
 <body>
   <header>
-    <h1>HAJIME NO IPPO</h1>
-    <span class="badge">VIETSUB</span>
-    <span class="muted" id="resumeText"></span>
+    <div class="header-left">
+      <h1>HAJIME NO IPPO</h1>
+      <span class="badge">VIETSUB</span>
+      <span class="muted" id="resumeText"></span>
+    </div>
+
+    <div class="visit-card" title="Thống kê truy cập">
+      <table>
+        <tr>
+          <td>Lượt xem (PV)</td>
+          <td><span id="busuanzi_value_site_pv">--</span></td>
+        </tr>
+        <tr>
+          <td>Người đọc (UV)</td>
+          <td><span id="busuanzi_value_site_uv">--</span></td>
+        </tr>
+      </table>
+    </div>
   </header>
 
   <main class="wrap">
@@ -52,35 +82,34 @@
   </main>
 
   <script>
-    // Thay mảng này bằng fetch('./chapters.json') khi lên web thật
- const CHAPTERS = [
-  {
-    id: "chap-560",
-    title: "Chap 560: Vòng xoáy định mệnh",
-    pages: [
-      "./01-001-jpg.png",
-      "./02-002-jpg.png",
-      "./03-003.png",
-      "./04-004-jpg.png",
-      "./05-005.png",
-      "./06-006-jpg.png",
-      "./07-007-jpg.png",
-      "./08-008-jpg.png",
-      "./09-009-jpg.png",
-      "./10-010-jpg.png",
-      "./11-011-jpg.png",
-      "./12-012-jpg.png",
-      "./13-013-jpg.png",
-      "./14-014-jpg.png",
-      "./15-015-jpg.png",
-      "./16-016-jpg.png",
-      "./17-017-jpg.png",
-      "./18-018-jpg.png",
-      "./19-019-jpg.png",
-      "./20-020-jpg.png"
-    ]
-  }
-];
+    const CHAPTERS = [
+      {
+        id: "chap-560",
+        title: "Chap 560: Vòng xoáy định mệnh",
+        pages: [
+          "./01-001-jpg.png",
+          "./02-002-jpg.png",
+          "./03-003.png",
+          "./04-004-jpg.png",
+          "./05-005.png",
+          "./06-006-jpg.png",
+          "./07-007-jpg.png",
+          "./08-008-jpg.png",
+          "./09-009-jpg.png",
+          "./10-010-jpg.png",
+          "./11-011-jpg.png",
+          "./12-012-jpg.png",
+          "./13-013-jpg.png",
+          "./14-014-jpg.png",
+          "./15-015-jpg.png",
+          "./16-016-jpg.png",
+          "./17-017-jpg.png",
+          "./18-018-jpg.png",
+          "./19-019-jpg.png",
+          "./20-020-jpg.png"
+        ]
+      }
+    ];
 
     const chapList = document.getElementById("chapList");
     const reader = document.getElementById("reader");
@@ -109,13 +138,13 @@
       if (idx < 0 || idx >= CHAPTERS.length) return;
       currentIndex = idx;
       const chap = CHAPTERS[idx];
-      localStorage.setItem("ippo_last_chap", String(idx));
+      localStorage.setItem("ippo_last_chap_v2", String(idx));
       updateResumeUI();
 
       chapTitle.textContent = chap.title;
       pagesEl.innerHTML = chap.pages.length
         ? chap.pages.map((src, i) => `<img src="${src}" loading="lazy" alt="Trang ${i + 1}" />`).join("")
-        : `<p class="muted">Chưa gắn link ảnh cho ${chap.title}. Thêm URL ảnh vào mảng pages trong chapters.json.</p>`;
+        : `<p class="muted">Chưa gắn link ảnh cho ${chap.title}.</p>`;
 
       reader.classList.add("active");
       document.getElementById("prevBtn").disabled = idx === 0;
@@ -124,7 +153,7 @@
     }
 
     function updateResumeUI() {
-      const saved = Number(localStorage.getItem("ippo_last_chap"));
+      const saved = Number(localStorage.getItem("ippo_last_chap_v2"));
       if (!Number.isNaN(saved) && CHAPTERS[saved]) {
         continueBtn.style.display = "inline-block";
         continueBtn.onclick = () => openChapter(saved);
@@ -139,5 +168,6 @@
     renderList();
     updateResumeUI();
   </script>
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
