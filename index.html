@@ -53,10 +53,16 @@
 
   <script>
     // Thay mảng này bằng fetch('./chapters.json') khi lên web thật
-    const CHAPTERS = [
-      { id: "chap-1", title: "Chap 1: Cậu bé đấm bốc đầu tiên", pages: [] },
-      { id: "chap-2", title: "Chap 2: Cú đấm từ đáy lòng", pages: [] }
-    ];
+   const CHAPTERS = [
+  {
+    id: "chap-560",
+    title: "Chap 560: Vòng xoáy định mệnh",
+    pages: [
+      // Dán link ảnh trực tiếp từng trang vào đây, ví dụ:
+      // "https://link-anh-cua-ban/560/01.jpg"
+    ]
+  }
+];
 
     const chapList = document.getElementById("chapList");
     const reader = document.getElementById("reader");
