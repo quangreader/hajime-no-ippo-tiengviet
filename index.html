@@ -26,7 +26,7 @@
     .visit-card table { width:100%; border-collapse:collapse; }
     .visit-card td { padding:1px 4px; }
     .visit-card td:last-child { text-align:right; color:var(--accent); font-weight:700; }
-    .wrap { max-width:920px; margin:0 auto; padding:20px 16px; }
+    .wrap { max-width:1160px; margin:0 auto; padding:20px 16px; }
     .controls { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
     input, select, button { background:var(--panel); color:var(--text); border:1px solid #333; border-radius:8px; padding:8px 12px; font-size:14px; }
     button { cursor:pointer; }
@@ -37,8 +37,45 @@
     .reader { margin-top:24px; display:none; }
     .reader.active { display:block; }
     .reader-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--panel); padding:10px 12px; border-radius:10px; margin-bottom:14px; }
+    .reader-layout {
+      display:grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap:16px;
+      align-items:start;
+    }
     .pages img { display:block; width:100%; max-width:820px; margin:0 auto 6px; background:#181818; }
+    .support-box {
+      position:sticky;
+      top:76px;
+      background:var(--panel);
+      border:1px solid #2b2b2b;
+      border-radius:10px;
+      padding:10px;
+      text-align:center;
+    }
+    .support-box img { display:block; width:100%; border-radius:8px; }
+    .support-links {
+      display:flex;
+      gap:8px;
+      margin-top:8px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .support-links a {
+      color:var(--text);
+      background:#242424;
+      border:1px solid #383838;
+      border-radius:6px;
+      padding:5px 10px;
+      font-size:12px;
+      text-decoration:none;
+    }
+    .support-links a:hover { border-color:var(--accent); }
     .muted { color:var(--muted); font-size:13px; }
+    @media (max-width: 820px) {
+      .reader-layout { grid-template-columns: 1fr; }
+      .support-box { position:static; }
+    }
   </style>
 </head>
 <body>
@@ -52,11 +89,11 @@
     <div class="visit-card" title="Thống kê truy cập">
       <table>
         <tr>
-          <td>Lượt xem (PV)</td>
+          <td>Lượt xem</td>
           <td><span id="busuanzi_value_site_pv">--</span></td>
         </tr>
         <tr>
-          <td>Người đọc (UV)</td>
+          <td>Người đọc</td>
           <td><span id="busuanzi_value_site_uv">--</span></td>
         </tr>
       </table>
@@ -77,7 +114,18 @@
         <strong id="chapTitle"></strong>
         <button id="nextBtn">Chap sau →</button>
       </div>
-      <div class="pages" id="pages"></div>
+
+      <div class="reader-layout">
+        <div class="pages" id="pages"></div>
+
+        <aside class="support-box" aria-label="Ủng hộ kênh">
+          <img src="./unghotoi.png" alt="Ủng hộ Quanghihi trên YouTube và @ducducquang trên TikTok" loading="lazy" />
+          <div class="support-links">
+            <a href="https://www.youtube.com/@Quanghihi" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://www.tiktok.com/@ducducquang" target="_blank" rel="noopener">TikTok</a>
+          </div>
+        </aside>
+      </div>
     </section>
   </main>
 
