@@ -37,6 +37,7 @@
     .reader { margin-top:24px; display:none; }
     .reader.active { display:block; }
     .reader-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--panel); padding:10px 12px; border-radius:10px; margin-bottom:14px; }
+    .reader-bar-bottom { margin-top:16px; margin-bottom:0; }
     .reader-layout {
       display:grid;
       grid-template-columns: minmax(0, 1fr) 260px;
@@ -126,6 +127,12 @@
           </div>
         </aside>
       </div>
+
+      <div class="reader-bar reader-bar-bottom">
+        <button id="prevBtnBottom">← Chap trước</button>
+        <strong id="chapTitleBottom"></strong>
+        <button id="nextBtnBottom">Chap sau →</button>
+      </div>
     </section>
   </main>
 
@@ -159,8 +166,8 @@
       },
       {
         id: "chap-561",
-    title: "Chap 561: Một buổi đấu tập tốt",
-    pages: []
+        title: "Chap 561: Một buổi đấu tập tốt",
+        pages: []
       }
     ];
 
@@ -168,9 +175,14 @@
     const reader = document.getElementById("reader");
     const pagesEl = document.getElementById("pages");
     const chapTitle = document.getElementById("chapTitle");
+    const chapTitleBottom = document.getElementById("chapTitleBottom");
     const searchInput = document.getElementById("searchInput");
     const continueBtn = document.getElementById("continueBtn");
     const resumeText = document.getElementById("resumeText");
+    const prevBtnTop = document.getElementById("prevBtn");
+    const nextBtnTop = document.getElementById("nextBtn");
+    const prevBtnBottom = document.getElementById("prevBtnBottom");
+    const nextBtnBottom = document.getElementById("nextBtnBottom");
 
     let currentIndex = -1;
 
@@ -195,13 +207,18 @@
       updateResumeUI();
 
       chapTitle.textContent = chap.title;
+      chapTitleBottom.textContent = chap.title;
       pagesEl.innerHTML = chap.pages.length
         ? chap.pages.map((src, i) => `<img src="${src}" loading="lazy" alt="Trang ${i + 1}" />`).join("")
         : `<p class="muted">Chưa gắn link ảnh cho ${chap.title}.</p>`;
 
       reader.classList.add("active");
-      document.getElementById("prevBtn").disabled = idx === 0;
-      document.getElementById("nextBtn").disabled = idx === CHAPTERS.length - 1;
+      const isFirst = idx === 0;
+      const isLast = idx === CHAPTERS.length - 1;
+      prevBtnTop.disabled = isFirst;
+      prevBtnBottom.disabled = isFirst;
+      nextBtnTop.disabled = isLast;
+      nextBtnBottom.disabled = isLast;
       reader.scrollIntoView({ behavior: "smooth" });
     }
 
@@ -214,8 +231,10 @@
       }
     }
 
-    document.getElementById("prevBtn").onclick = () => openChapter(currentIndex - 1);
-    document.getElementById("nextBtn").onclick = () => openChapter(currentIndex + 1);
+    prevBtnTop.onclick = () => openChapter(currentIndex - 1);
+    nextBtnTop.onclick = () => openChapter(currentIndex + 1);
+    prevBtnBottom.onclick = () => openChapter(currentIndex - 1);
+    nextBtnBottom.onclick = () => openChapter(currentIndex + 1);
     searchInput.oninput = (e) => renderList(e.target.value);
 
     renderList();
